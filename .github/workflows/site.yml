@@ -1,0 +1,39 @@
+name: Site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Relire les chiffres publics d'Edith
+        run: |
+          if curl -fsS -m 20 https://app.edithbot.fr/v1/vitrine -o /tmp/v.json \
+            && jq -ce --arg d "$(date -u +%F)" 'select(.membres > 0 and .evenements > 0) | {membres, evenements, date: $d}' /tmp/v.json > /tmp/s.json; then
+            if [ "$(jq -c 'del(.date)' /tmp/s.json)" != "$(jq -c 'del(.date)' stats.json)" ]; then
+              cp /tmp/s.json stats.json
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git commit -am "Chiffres du $(date -u +%F)" && git pull --rebase && git push
+            fi
+          else
+            echo "::warning::Edith ne répond pas, anciens chiffres gardés"
+          fi
+      - name: Préparer les fichiers
+        run: mkdir _site && cp -r index.html stats.json images _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: pages
+        uses: actions/deploy-pages@v4
