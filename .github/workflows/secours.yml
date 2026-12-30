@@ -1,0 +1,24 @@
+name: Secours
+on:
+  workflow_dispatch:
+    inputs:
+      machine:
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publier:
+    runs-on: ${{ inputs.machine }}
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir _site && cp -r index.html stats.json images _site/
+      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/deploy-pages@v4
