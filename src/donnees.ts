@@ -16,7 +16,9 @@ export interface Projet {
 export const PROJETS: Projet[] = [
   { nom: 'FPS s&box', texte: 'Jeu de tir multijoueur en C#', etat: 'En développement', image: 'sbox.webp', video: 'sbox.mp4', lien: '#sbox' },
   { nom: 'Rush', texte: 'Un logiciel et un site pour les streamers', etat: 'Bientôt', image: 'rush.webp' },
+  { nom: 'OnFit', texte: 'Une application de sport et de nutrition', etat: 'Bientôt', image: 'onfit.webp' },
   { nom: 'Optimizer', texte: 'Une application pour Windows', etat: 'Bientôt', image: 'optimizer-bientot.webp' },
+  { nom: 'Silent', texte: 'Serveur roleplay FiveM sur mon propre moteur Lua', etat: 'Bientôt', image: 'silent.webp' },
   { nom: 'SvelteFX', texte: 'Fork de Svelte 5 pour les interfaces FiveM', etat: 'Code ouvert', image: 'sveltefx.webp', lien: 'https://github.com/K1siloff/SvelteFX' },
   { nom: 'Edith', texte: 'Bot Discord tout-en-un, gratuit et en français', etat: 'En ligne', image: 'edith.webp', lien: '#edith' },
 ];
